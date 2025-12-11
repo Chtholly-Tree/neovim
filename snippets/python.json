@@ -1,0 +1,61 @@
+{
+  "My Custom Log": {
+    "prefix": "mylog",
+    "body": [
+      "print(f'DEBUG: $1')",
+      "$0"
+    ],
+    "description": "Output a custom debug print"
+  },
+  "Main Boilerplate": {
+    "prefix": "main",
+    "body": [
+      "def main():",
+      "    ${1:pass}",
+      "",
+      "if __name__ == '__main__':",
+      "    main()"
+    ],
+    "description": "Standard if __name__ == '__main__' with main function"
+  },
+  "For Loop (Item)": {
+    "prefix": "for",
+    "body": [
+      "for ${1:item} in ${2:iterable}:",
+      "    ${0:pass}"
+    ],
+    "description": "Iterate over items"
+  },
+  "For Loop (Range)": {
+    "prefix": "fori",
+    "body": [
+      "for ${1:i} in range(${2:n}):",
+      "    ${0:pass}"
+    ],
+    "description": "Loop with range()"
+  },
+  "Enumerate Loop": {
+    "prefix": "fore",
+    "body": [
+      "for ${1:i}, ${2:item} in enumerate(${3:iterable}):",
+      "    ${0:pass}"
+    ],
+    "description": "Loop with index and item"
+  },
+  "JSON IO Utils": {
+    "prefix": "jsonio",
+    "body": [
+      "import json",
+      "",
+      "def read_json(path: str):",
+      "    with open(path, 'r', encoding='utf-8') as f:",
+      "        return json.load(f)",
+      "",
+      "def write_json(data, path: str):",
+      "    with open(path, 'w', encoding='utf-8') as f:",
+      "        json.dump(data, f, ensure_ascii=False, indent=4)",
+      "$0"
+    ],
+    "description": "Generate read_json and write_json utility functions"
+  }
+}
